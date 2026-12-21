@@ -211,7 +211,7 @@ window.FAMILY_DATA = {
       "born": "1993",
       "died": "",
       "photo": "rune.png",
-      "story": "EN GUT",
+      "story": "",
       "parents": [
         "mo1",
         "fa1"
@@ -224,7 +224,7 @@ window.FAMILY_DATA = {
       "born": "1995",
       "died": "",
       "photo": "deeksha.png",
-      "story": "Den finaste personen",
+      "story": "",
       "parents": [
         "pmxiy62vu",
         "pmxiy6xxh"
@@ -338,7 +338,7 @@ window.FAMILY_DATA = {
       "name": "Isak Mjanger",
       "born": "",
       "died": "",
-      "photo": "",
+      "photo": "isak.png",
       "story": "",
       "parents": [],
       "spouse": "pmxiyixph"
@@ -398,7 +398,7 @@ window.FAMILY_DATA = {
       "name": "Ingvar Rafteseth",
       "born": "",
       "died": "",
-      "photo": "",
+      "photo": "ingvar.png",
       "story": "",
       "parents": [
         "pmxiyixph",
@@ -636,7 +636,7 @@ window.FAMILY_DATA = {
       "name": "Roger Welle",
       "born": "",
       "died": "",
-      "photo": "",
+      "photo": "roger.png",
       "story": "",
       "parents": [
         "au2",
