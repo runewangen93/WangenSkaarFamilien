@@ -29,7 +29,7 @@ header{flex-wrap:wrap}
 #lines{position:absolute;inset:0;pointer-events:none}
 #lines path{fill:none;stroke:var(--line);stroke-width:2}
 #lines line{stroke:var(--gold);stroke-width:3}
-.node{position:absolute;width:170px;height:124px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;transition:border-color .15s}
+.node{position:absolute;width:170px;height:144px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;transition:border-color .15s}
 .node.focus{border:2px solid var(--gold)}
 #lines line.div{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 8}
 #lines text{fill:var(--mute);font:600 15px Figtree,system-ui,sans-serif}
@@ -44,6 +44,7 @@ header{flex-wrap:wrap}
 .av{width:60px;height:60px;border-radius:50%;margin:0 auto 6px;object-fit:cover;display:grid;place-items:center;background:var(--accent);color:#fff;font:400 1.3rem 'Young Serif',serif}
 .nm{font-weight:600;font-size:.92rem;line-height:1.15;overflow:hidden;max-height:2.3em}
 .dt{font-size:.78rem;color:var(--mute);margin-top:2px}
+.node .dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #card{position:fixed;z-index:30;width:min(340px,92vw);max-height:86vh;overflow:auto;background:var(--panel);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);padding:18px;display:none;text-align:center}
 #card .big{width:200px;height:200px;font-size:4rem;margin:0 auto 12px}
 #card h2{font:400 1.4rem 'Young Serif',serif;margin:0}
@@ -65,9 +66,9 @@ body.edit #editor{display:block}
 <body>
 <header>
   <h1 id="title">Family Tree</h1>
-  <div class="zoom"><button class="ghost" id="zOut" aria-label="Zoom out">−</button><button class="ghost" id="zFit" title="Fit whole tree on screen" aria-label="Fit tree to screen">100%</button><button class="ghost" id="zIn" aria-label="Zoom in">+</button></div>
+  <div class="zoom"><button class="ghost" id="zOut" aria-label="Zoom out">−</button><button class="ghost" id="zIn" aria-label="Zoom in">+</button></div>
   <button class="ghost" id="centerBtn">Center on us</button>
-  <button class="ghost" id="editBtn">Edit</button>
+  <button class="ghost" id="editBtn" hidden>Edit</button>
 </header>
 <main>
   <div id="scroll"><div id="stage"><div id="tree"><svg id="lines"></svg></div></div></div>
@@ -82,6 +83,7 @@ body.edit #editor{display:block}
 <div id="veil"></div>
 <div id="card" role="dialog" aria-live="polite"><button class="x ghost" id="close">Close</button><div id="cardBody"></div></div>
 
+<script src="config.js"></script>
 <script src="family-data.js" onerror="window.FAMILY_DATA_MISSING=true"></script>
 <script>
 /* Built-in placeholder data, used only if family-data.js is not found next to this file. */
@@ -113,14 +115,14 @@ const initials=n=>(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].t
 const years=p=>p.born&&p.died?`${p.born} – ${p.died}`:p.born?`Born ${p.born}`:p.died?`Died ${p.died}`:'';
 
 /* ---------- layout & render ---------- */
-const W=170,H=124,GX=20,GU=44,GY=70,PAD=40;
+const W=170,H=144,GX=20,GU=44,GY=70,PAD=40;
 function avatar(p,cls){
   if(p.photo){const i=new Image();i.src=photoUrl(p.photo);i.alt='';i.className='av '+(cls||'');i.onerror=()=>i.replaceWith(initialsEl(p,cls));return i}
   return initialsEl(p,cls)}
 function initialsEl(p,cls){const d=document.createElement('div');d.className='av '+(cls||'');d.textContent=initials(p.name);return d}
 
 function render(){
-  $('title').textContent=data.title||'Family Tree';
+  $('title').textContent=document.title=window.FAMILY_CONFIG?.title||data.title||'Family Tree';
   const map=P(),gen={};
   data.people.forEach(p=>gen[p.id]=0);
   for(let i=0;i<30;i++)data.people.forEach(p=>{
@@ -248,13 +250,16 @@ function render(){
     const cp=pos[c.id];if(!cp)return;
     const ps=(c.parents||[]).filter(x=>pos[x]);
     const couple=ps.length===2&&map[ps[0]].spouse===ps[1];
-    const anchors=couple?[[(pos[ps[0]].cx+pos[ps[1]].cx)/2,pos[ps[0]].y+44]]:ps.map(x=>[pos[x].cx,pos[x].y+H]);
-    anchors.forEach(([ax,ay])=>{const my=ay+(cp.y-ay)/2;
-      s+=`<path data-c="${c.id}" d="M${ax},${ay} C${ax},${my} ${cp.cx},${my} ${cp.cx},${cp.y}"/>`});
+    const anchors=couple?[[(pos[ps[0]].cx+pos[ps[1]].cx)/2,pos[ps[0]].y+H-12]]:ps.map(x=>[pos[x].cx,pos[x].y+H]);
+    anchors.forEach(([ax,ay])=>{const by=pos[ps[0]].y+H,my=by+(cp.y-by)/2;
+      s+=`<path data-c="${c.id}" d="M${ax},${ay} V${by} C${ax},${my} ${cp.cx},${my} ${cp.cx},${cp.y}"/>`});
     const sp=map[c.spouse];
     if(sp&&pos[sp.id]&&!done.has(c.id+sp.id)&&pos[sp.id].y===cp.y){
       done.add(sp.id+c.id);const [a,b]=cp.x<pos[sp.id].x?[cp,pos[sp.id]]:[pos[sp.id],cp];
-      s+=`<line data-a="${c.id}" data-b="${sp.id}" x1="${a.x+W}" x2="${b.x}" y1="${a.y+44}" y2="${a.y+44}"/>`}
+      const ln=(x1,y1,x2,y2)=>s+=`<line data-a="${c.id}" data-b="${sp.id}" x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}"/>`;
+      const mx=(a.x+W+b.x)/2,mid=a.y+H/2;
+      ln(mx-6,mid,mx+6,mid);ln(mx,mid-6,mx,mid+6);
+      if(data.people.some(k=>pos[k.id]&&[c.id,sp.id].every(x=>(k.parents||[]).includes(x))))ln(a.x+W,a.y+H-12,b.x,a.y+H-12)}
   });
   svg.innerHTML=s;
   data.people.forEach(p=>{
@@ -270,13 +275,13 @@ function render(){
 }
 let focusPt=null,didCenter=false,Z=1,tw0=0,th0=0;
 function applyZoom(){const st=$('stage');st.style.width=tw0*Z+'px';st.style.height=th0*Z+'px';
-  $('tree').style.transform=`scale(${Z})`;$('zFit').textContent=Math.round(Z*100)+'%'}
+  $('tree').style.transform=`scale(${Z})`}
 function setZoom(nz,ax,ay){nz=Math.max(.2,Math.min(2,nz));if(nz===Z)return;
   const sc=$('scroll'),st=$('stage');ax??=sc.clientWidth/2;ay??=sc.clientHeight/2;
   const cx=(sc.scrollLeft+ax-st.offsetLeft)/Z,cy=(sc.scrollTop+ay)/Z;
   Z=nz;applyZoom();sc.scrollLeft=cx*Z+st.offsetLeft-ax;sc.scrollTop=cy*Z-ay}
 function fitZoom(){const sc=$('scroll');Z=Math.max(.2,Math.min(1,sc.clientWidth/tw0,sc.clientHeight/th0));applyZoom();sc.scrollTo(0,0)}
-$('zIn').onclick=()=>setZoom(Z*1.25);$('zOut').onclick=()=>setZoom(Z/1.25);$('zFit').onclick=fitZoom;
+$('zIn').onclick=()=>setZoom(Z*1.25);$('zOut').onclick=()=>setZoom(Z/1.25);
 (()=>{const sc=$('scroll'),dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);let pd=0;
   sc.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();
     const r=sc.getBoundingClientRect();setZoom(Z*Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -324,6 +329,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 $('scroll').addEventListener('scroll',()=>{if(!card.classList.contains('modal'))hide()});
 
 /* ---------- editor ---------- */
+/* Editing is set in config.js (off if the file is missing).
+   Ctrl+Alt+Shift+E flips it until the page is reloaded. */
+let canEdit=window.FAMILY_CONFIG?.editing===true;
+$('editBtn').hidden=!canEdit;
+addEventListener('keydown',e=>{
+  if(!(e.ctrlKey&&e.altKey&&e.shiftKey&&e.code==='KeyE')||e.repeat)return;
+  e.preventDefault();canEdit=!canEdit;
+  if(!canEdit&&editing)$('editBtn').click();
+  $('editBtn').hidden=!canEdit});
 $('editBtn').onclick=()=>{editing=!editing;document.body.classList.toggle('edit',editing);$('editBtn').textContent=editing?'Done':'Edit';hide();
   if(editing){sel=sel||data.people[0]?.id;drawPick();drawForm()}render()};
 function drawPick(){$('pick').innerHTML='';data.people.forEach(p=>{const o=new Option(p.name||'(unnamed)',p.id);$('pick').add(o)});$('pick').value=sel}
