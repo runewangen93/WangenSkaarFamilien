@@ -74,7 +74,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "un1",
 			"name": "Johann Wangen",
-			"born": "",
+			"born": "1950",
 			"died": "",
 			"photo": "johann.png",
 			"story": "",
@@ -87,7 +87,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "au1",
 			"name": "Anne Berit Wangen",
-			"born": "",
+			"born": "1950",
 			"died": "",
 			"photo": "",
 			"story": "",
@@ -234,7 +234,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxixmtch",
 			"name": "Bjarte Wangen",
-			"born": "26.09.1988",
+			"born": "26.09.1984",
 			"died": "",
 			"photo": "bjarte.png",
 			"story": "",
@@ -247,7 +247,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiy17lc",
 			"name": "Anne Berthe Rafteseth",
-			"born": "",
+			"born": "01.03.1930",
 			"died": "",
 			"photo": "",
 			"story": "",
@@ -257,8 +257,8 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiy1mqs",
 			"name": "John Rafteseth",
-			"born": "",
-			"died": "",
+			"born": "18.02.1927",
+			"died": "29.01.1993",
 			"photo": "",
 			"story": "",
 			"parents": [],
@@ -267,7 +267,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiy3wre",
 			"name": "Per Ole Wangen",
-			"born": "",
+			"born": "1954",
 			"died": "",
 			"photo": "onkelperole.png",
 			"story": "",
@@ -300,7 +300,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiyixph",
 			"name": "Marie Rafteseth",
-			"born": "",
+			"born": "05.09.1964",
 			"died": "",
 			"photo": "tantemarie.png",
 			"story": "",
@@ -313,7 +313,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiylra0",
 			"name": "Gunnar Rafteseth",
-			"born": "",
+			"born": "22.04.1955",
 			"died": "",
 			"photo": "onkelgunnar.png",
 			"story": "",
@@ -326,7 +326,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiyot2v",
 			"name": "Ellinor Rafteseth",
-			"born": "",
+			"born": "30.06.1958",
 			"died": "",
 			"photo": "ellinor.png",
 			"story": "",
@@ -336,7 +336,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiypub4",
 			"name": "Isak Mjanger",
-			"born": "",
+			"born": "07.02.1954",
 			"died": "",
 			"photo": "isak.png",
 			"story": "",
@@ -409,7 +409,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiyxntw",
 			"name": "Eline Rafteseth",
-			"born": "",
+			"born": "24.06.1994",
 			"died": "",
 			"photo": "eline.png",
 			"story": "",
@@ -422,7 +422,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiyy0xp",
 			"name": "Fredrik Rafteseth",
-			"born": "",
+			"born": "24.07.1997",
 			"died": "",
 			"photo": "fredrik.png",
 			"story": "",
@@ -435,7 +435,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiyyhxd",
 			"name": "Stian Rafteseth",
-			"born": "",
+			"born": "25.06.1983",
 			"died": "",
 			"photo": "stian.png",
 			"story": "",
@@ -448,7 +448,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiyynr5",
 			"name": "Kristian Rafteseth",
-			"born": "",
+			"born": "15.11.1977",
 			"died": "",
 			"photo": "kristian.png",
 			"story": "",
@@ -461,7 +461,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiyzcif",
 			"name": "Susann Rafteseth",
-			"born": "",
+			"born": "03.03.1983",
 			"died": "",
 			"photo": "susann.png",
 			"story": "",
@@ -474,7 +474,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiyzl8v",
 			"name": "Werner Rafteseth",
-			"born": "",
+			"born": "05.08.1988",
 			"died": "",
 			"photo": "werner.png",
 			"story": "",
@@ -487,7 +487,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiz0js1",
 			"name": "Frode Rafteseth",
-			"born": "",
+			"born": "15.02.1957",
 			"died": "",
 			"photo": "frode.png",
 			"story": "",
@@ -500,7 +500,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxiz0r4b",
 			"name": "Grete Rafteseth",
-			"born": "",
+			"born": "17.09.1959",
 			"died": "",
 			"photo": "grete.png",
 			"story": "",
@@ -510,7 +510,7 @@ window.FAMILY_DATA = {
 		{
 			"id": "pmxj021gu",
 			"name": "Kenneth Rafteseth",
-			"born": "",
+			"born": "23.07.1978",
 			"died": "",
 			"photo": "kenneth.png",
 			"story": "",
